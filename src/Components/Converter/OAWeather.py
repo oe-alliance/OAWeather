@@ -114,6 +114,8 @@ class OAWeather(Converter, object):
 						return self.source.getYahooCode(self.index)
 					elif self.mode == "meteocode":
 						return self.source.getMeteoCode(self.index)
+					elif self.mode == "weatherglyph":
+						return self.source.getWeatherGlyph(self.index)
 					elif self.mode == "weekday":
 						return self.source.getKeyforDay("day", self.index)
 					elif self.mode == "weekshortday":

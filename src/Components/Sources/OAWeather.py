@@ -32,6 +32,21 @@ class OAWeather(Source):
 
 	METEOdayswitch = {"2": "1", "3": "4", "C": "B", "I": "H", "K": "J"}
 
+	# Characters of the font "enigma2icons" for the YAHOO+ codes.
+	YAHOOglyphs = {code: glyph for glyph, codes in (
+		(chr(0xEA8E), ("32", "34", "36")),  # sunny
+		(chr(0xE9E9), ("31", "33")),  # clear night
+		(chr(0xEA8F), ("30", "44")),  # partly cloudy (day)
+		(chr(0xEA90), ("29",)),  # partly cloudy (night)
+		(chr(0xEA68), ("26", "27", "28")),  # cloudy
+		(chr(0xEA91), ("9", "11", "12", "39", "40", "45")),  # rain
+		(chr(0xEA92), ("13", "14", "15", "16", "25", "41", "42", "43", "46")),  # snow
+		(chr(0xEA93), ("5", "6", "7", "8", "10", "17", "18", "35")),  # sleet, hail, freezing rain
+		(chr(0xEA94), ("3", "4", "37", "38", "47")),  # thunderstorm
+		(chr(0xEA95), ("19", "20", "21", "22")),  # fog, haze, dust
+		(chr(0xEA96), ("0", "1", "2", "23", "24")),  # wind, storm
+	) for code in codes}
+
 	services = {"MSN": "msn", "OpenMeteo": "omw", "OpenWeather": "owm"}
 
 	def __init__(self):
@@ -277,6 +292,9 @@ class OAWeather(Source):
 		iconcode = self.getKeyforDay("yahooCode", day, "")
 		nightSwitch = day == 0 and config.plugins.OAWeather.nighticons.value and self.getIsNight()
 		return self.YAHOOnightswitch.get(iconcode, iconcode) if nightSwitch else self.YAHOOdayswitch.get(iconcode, iconcode)
+
+	def getWeatherGlyph(self, day: int):
+		return self.YAHOOglyphs.get(self.getYahooCode(day), "")
 
 	def getMeteoCode(self, day: int):
 		iconcode = self.getKeyforDay("meteoCode", day, "")

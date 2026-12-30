@@ -73,6 +73,7 @@ visibility_max         # Example: "60 km"
 weathericon            # Example: "9" (matching the extended weather icon code: YAHOO+)
 yahoocode              # Example: "9" (matching the extended weather icon code: YAHOO+)
 meteocode              # Example: "Q" (matching the character set: 'MetrixIcons.ttf' that contains the Meteofont)
+weatherglyph           # Example: weather symbol as a character of the font 'enigma2icons' (part of the image, needs the version with the weather symbols from 2026-12-30 or newer)
 dayText                # Example: "today, Fri 24"
 weekday                # Example: "Friday"
 weekshortday           # Example: "Fri"
@@ -106,6 +107,14 @@ Meteofont
 
 	<widget font="Meteo" render="Label" position="20,553" size="200,122" source="session.OAWeather" transparent="1">
 		<convert type="OAWeather">meteocode</convert>
+	</widget>
+
+usage example 4:
+
+Weather symbols of the icon font of the image (scalable, any color with foregroundColor, no additional font needed)
+
+	<widget font="enigma2icons;100" render="Label" position="20,553" size="200,122" source="session.OAWeather" transparent="1">
+		<convert type="OAWeather">weatherglyph,current</convert>
 	</widget>
 
 Displaying weather service logo icon with OAWeatherPixmap Renderer:
